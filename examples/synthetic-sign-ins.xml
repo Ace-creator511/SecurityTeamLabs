@@ -1,0 +1,135 @@
+<?xml version='1.0' encoding='utf-8'?>
+<items>
+  <!-- Synthetic training data. No captured traffic or real credentials. -->
+  <item>
+    <time>Sat Dec 26 16:00:01 UTC 2026</time>
+    <host>practice.example.invalid</host>
+    <protocol>https</protocol>
+    <port>443</port>
+    <method>POST</method>
+    <path>/login</path>
+    <status>200</status>
+    <request>POST /login HTTP/1.1
+Host: practice.example.invalid
+
+</request>
+    <response>HTTP/1.1 200 OK
+
+Invalid username or password.</response>
+  </item>
+  <item>
+    <time>Sat Dec 26 16:00:02 UTC 2026</time>
+    <host>practice.example.invalid</host>
+    <protocol>https</protocol>
+    <port>443</port>
+    <method>POST</method>
+    <path>/login</path>
+    <status>200</status>
+    <request>POST /login HTTP/1.1
+Host: practice.example.invalid
+
+</request>
+    <response>HTTP/1.1 200 OK
+
+Invalid username or password.</response>
+  </item>
+  <item>
+    <time>Sat Dec 26 16:00:03 UTC 2026</time>
+    <host>practice.example.invalid</host>
+    <protocol>https</protocol>
+    <port>443</port>
+    <method>POST</method>
+    <path>/login</path>
+    <status>200</status>
+    <request>POST /login HTTP/1.1
+Host: practice.example.invalid
+
+</request>
+    <response>HTTP/1.1 200 OK
+
+Invalid username or password.</response>
+  </item>
+  <item>
+    <time>Sat Dec 26 16:00:04 UTC 2026</time>
+    <host>practice.example.invalid</host>
+    <protocol>https</protocol>
+    <port>443</port>
+    <method>POST</method>
+    <path>/login</path>
+    <status>200</status>
+    <request>POST /login HTTP/1.1
+Host: practice.example.invalid
+
+</request>
+    <response>HTTP/1.1 200 OK
+
+Invalid username or password.</response>
+  </item>
+  <item>
+    <time>Sat Dec 26 16:00:05 UTC 2026</time>
+    <host>practice.example.invalid</host>
+    <protocol>https</protocol>
+    <port>443</port>
+    <method>POST</method>
+    <path>/login</path>
+    <status>200</status>
+    <request>POST /login HTTP/1.1
+Host: practice.example.invalid
+
+</request>
+    <response>HTTP/1.1 200 OK
+
+Invalid username or password.</response>
+  </item>
+  <item>
+    <time>Sat Dec 26 16:00:06 UTC 2026</time>
+    <host>practice.example.invalid</host>
+    <protocol>https</protocol>
+    <port>443</port>
+    <method>POST</method>
+    <path>/login</path>
+    <status>200</status>
+    <request>POST /login HTTP/1.1
+Host: practice.example.invalid
+
+</request>
+    <response>HTTP/1.1 200 OK
+
+Invalid username or password.</response>
+  </item>
+  <item>
+    <time>Sat Dec 26 16:00:08 UTC 2026</time>
+    <host>practice.example.invalid</host>
+    <protocol>https</protocol>
+    <port>443</port>
+    <method>POST</method>
+    <path>/login</path>
+    <status>302</status>
+    <request>POST /login HTTP/1.1
+Host: practice.example.invalid
+
+</request>
+    <response>HTTP/1.1 302 Found
+Location: /my-account
+Set-Cookie: session=synthetic-demo-session
+
+</response>
+  </item>
+  <item>
+    <time>Sat Dec 26 16:00:09 UTC 2026</time>
+    <host>practice.example.invalid</host>
+    <protocol>https</protocol>
+    <port>443</port>
+    <method>GET</method>
+    <path>/my-account</path>
+    <status>200</status>
+    <request>GET /my-account HTTP/1.1
+Host: practice.example.invalid
+Cookie: session=synthetic-demo-session
+
+</request>
+    <response>HTTP/1.1 200 OK
+
+Synthetic account page.</response>
+  </item>
+</items>
