@@ -55,22 +55,65 @@ def current_review_status(original, initial_status):
     return initial_status, None
 
 
-command = first_argument.strip().casefold()
-if command in ("show open reviews", "resume an open review"):
-    reports_dir = Path(__file__).resolve().parent / "reports"
-    open_reviews = []
+def open_review_reports(reports_dir):
+    reviews = []
     for original in sorted(reports_dir.glob("*.txt"), reverse=True):
         if original.name.startswith(("review_follow_up_", "review_evidence_")):
             continue
-        initial_status = initial_review_status(original.read_text(encoding="utf-8"))
+        evidence = original.read_text(encoding="utf-8")
+        initial_status = initial_review_status(evidence)
         if initial_status is None:
             continue
         status, _ = current_review_status(original, initial_status)
         if status in ("Pending", "Investigate further"):
-            open_reviews.append((original, status))
+            reviews.append((original, status, evidence))
+    return reviews
+
+
+def print_security_briefing(reviews):
+    print("Security briefing")
+    print(f"Open reviews: {len(reviews)}")
+
+    def has_later_success(review):
+        return any(
+            line.startswith("Later successful sign-in:")
+            for line in review[2].splitlines()
+        )
+
+    evidence_prefixes = (
+        "Confirmed failed sign-ins:",
+        "Confirmed successful sign-ins:",
+        "Unknown outcomes:",
+        "Review brief for ",
+        "Later successful sign-in:",
+        "Still unknown:",
+        "Next check:",
+    )
+    for original, status, evidence in sorted(reviews, key=has_later_success, reverse=True):
+        print(f"\n{status} | {original.name}")
+        details = [
+            line for line in evidence.splitlines()
+            if line.startswith(evidence_prefixes) and line != "Unknown outcomes: 0"
+        ]
+        if details:
+            print("\n".join(details))
+        else:
+            print("See the saved report for evidence.")
+        if not any(line.startswith("Next check:") for line in details):
+            print("Suggested next check: Open the saved report and review the evidence.")
+
+
+command = first_argument.strip().casefold()
+if command in ("show open reviews", "resume an open review", "show security briefing"):
+    reports_dir = Path(__file__).resolve().parent / "reports"
+    open_reviews = open_review_reports(reports_dir)
+
+    if command == "show security briefing":
+        print_security_briefing(open_reviews)
+        raise SystemExit(0)
 
     if command == "show open reviews":
-        for original, status in open_reviews:
+        for original, status, _ in open_reviews:
             print(f"{status} | {original.name}")
         print(f"Open reviews: {len(open_reviews)}")
         raise SystemExit(0)
@@ -82,7 +125,7 @@ if command in ("show open reviews", "resume an open review"):
     selected = open_reviews[0][0]
     if len(open_reviews) > 1:
         choices = {}
-        for number, (original, status) in enumerate(open_reviews, start=1):
+        for number, (original, status, _) in enumerate(open_reviews, start=1):
             print(f"{number}. {status} | {original.name}")
             choices[str(number)] = original
         while True:
