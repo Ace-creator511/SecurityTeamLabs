@@ -62,5 +62,7 @@ python3 watcher_lab.py "Show security briefing"
 The briefing lists pending reviews and cases marked for further investigation.
 It puts reviews with a confirmed later success first as a cue to check whether
 that access was expected. It gives the saved report filename, confirmed counts,
-and any next check recorded in the report. The command only reads saved reports.
+and any next check recorded in the report. For XML capture reviews, it makes
+clear that the report leaves the account unidentified. Check the sign-in records
+for the account before contacting anyone. The command only reads saved reports.
 Run it from a fresh folder and it will show zero open reviews until you save one.

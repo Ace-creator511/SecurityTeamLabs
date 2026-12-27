@@ -91,6 +91,13 @@ def print_security_briefing(reviews):
     )
     for original, status, evidence in sorted(reviews, key=has_later_success, reverse=True):
         print(f"\n{status} | {original.name}")
+        is_capture_review = any(
+            line.startswith("Burp review fingerprint: ")
+            for line in evidence.splitlines()
+        )
+        if is_capture_review:
+            print("Account: Not identified in this report.")
+            print("Before contacting anyone, check the sign-in records for the account used.")
         details = [
             line for line in evidence.splitlines()
             if line.startswith(evidence_prefixes) and line != "Unknown outcomes: 0"
